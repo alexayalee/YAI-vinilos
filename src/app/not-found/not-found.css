@@ -1,0 +1,24 @@
+.not-found {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.not-found h2 {
+  font-size: 2.5rem;
+  color: #7c6ee6;
+}
+
+.not-found a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #7c6ee6;
+  border: 1px solid #7c6ee6;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.not-found a:hover {
+  background-color: #7c6ee6;
+  color: #fff;
+}

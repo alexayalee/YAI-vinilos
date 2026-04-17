@@ -1,0 +1,149 @@
+<div class="contacto-page">
+  <div class="contacto-wrapper">
+
+    <!-- HERO CARD -->
+    <div class="hero-card">
+      <div class="hero-icon">
+        <i class="bi bi-envelope-heart-fill"></i>
+      </div>
+      <h1>Contáctanos en <span>VinylShop</span></h1>
+      <p>¿Tienes dudas, sugerencias o necesitas ayuda? Escríbenos.</p>
+      <div class="hero-badges">
+        <span class="badge-pill">Soporte 24h</span>
+        <span class="badge-pill">Envíos México</span>
+        <span class="badge-pill">Respuesta rápida</span>
+        <span class="badge-pill">Proyecto académico</span>
+      </div>
+    </div>
+
+    <!-- INFO DE CONTACTO -->
+    <h2 class="section-title">Información de contacto</h2>
+
+    @for (item of infoItems; track item.titulo) {
+      <div class="info-block">
+        <i class="info-block-icon" [class]="item.icono"></i>
+        <div>
+          <p class="info-block-label">{{ item.titulo }}</p>
+          <p class="info-block-value">{{ item.valor }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- HORARIOS -->
+    <h2 class="section-title mt-4">Horario de atención</h2>
+    <div class="form-block mb-4">
+      @for (h of horarios; track h.dia) {
+        <div class="horario-row">
+          <span>{{ h.dia }}</span>
+          <span class="horario-hora">{{ h.hora }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- FORMULARIO / ÉXITO -->
+    <h2 class="section-title">Envíanos un mensaje</h2>
+
+    @if (enviado) {
+      <div class="success-block">
+        <i class="bi bi-check-circle-fill"></i>
+        <h3>¡Mensaje enviado!</h3>
+        <p>Te responderemos en menos de 24 horas a tu correo.</p>
+        <button class="btn-purple" style="width:auto; padding: 10px 28px" (click)="nuevoMensaje()">
+          <i class="bi bi-envelope-plus me-2"></i>Nuevo mensaje
+        </button>
+      </div>
+    }
+
+    @if (!enviado) {
+      <div class="form-block">
+        <form #contactoForm="ngForm" (ngSubmit)="onSubmit(contactoForm)" novalidate>
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Nombre completo *</label>
+              <input type="text" class="form-control vinyl-input"
+                name="nombre" [(ngModel)]="formData.nombre"
+                #nombre="ngModel" required minlength="3"
+                placeholder="Tu nombre"
+                [class.is-invalid]="nombre.invalid && nombre.touched">
+              @if (nombre.invalid && nombre.touched) {
+                <div class="invalid-feedback">
+                  @if (nombre.errors?.['required']) { <span>El nombre es obligatorio.</span> }
+                  @if (nombre.errors?.['minlength']) { <span>Mínimo 3 caracteres.</span> }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Correo electrónico *</label>
+              <input type="email" class="form-control vinyl-input"
+                name="email" [(ngModel)]="formData.email"
+                #email="ngModel" required email
+                placeholder="tucorreo@email.com"
+                [class.is-invalid]="email.invalid && email.touched">
+              @if (email.invalid && email.touched) {
+                <div class="invalid-feedback">
+                  @if (email.errors?.['required']) { <span>El correo es obligatorio.</span> }
+                  @if (email.errors?.['email']) { <span>Ingresa un correo válido.</span> }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Teléfono <span style="color:var(--text-muted)">(opcional)</span></label>
+              <input type="tel" class="form-control vinyl-input"
+                name="telefono" [(ngModel)]="formData.telefono"
+                placeholder="10 dígitos">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Asunto *</label>
+              <select class="form-select vinyl-input"
+                name="asunto" [(ngModel)]="formData.asunto"
+                #asunto="ngModel" required
+                [class.is-invalid]="asunto.invalid && asunto.touched">
+                <option value="">Selecciona un asunto</option>
+                @for (op of asuntos; track op) {
+                  <option [value]="op">{{ op }}</option>
+                }
+              </select>
+              @if (asunto.invalid && asunto.touched) {
+                <div class="invalid-feedback">Selecciona un asunto.</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Mensaje *</label>
+              <textarea class="form-control vinyl-input"
+                name="mensaje" [(ngModel)]="formData.mensaje"
+                #mensaje="ngModel" required minlength="10"
+                rows="5" placeholder="Describe tu consulta..."
+                [class.is-invalid]="mensaje.invalid && mensaje.touched">
+              </textarea>
+              @if (mensaje.invalid && mensaje.touched) {
+                <div class="invalid-feedback">
+                  @if (mensaje.errors?.['required']) { <span>El mensaje es obligatorio.</span> }
+                  @if (mensaje.errors?.['minlength']) { <span>Mínimo 10 caracteres.</span> }
+                </div>
+              }
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn-purple"
+                [disabled]="contactoForm.invalid || enviando">
+                @if (enviando) {
+                  <span class="spinner-border spinner-border-sm me-2"></span> Enviando...
+                }
+                @if (!enviando) {
+                  <i class="bi bi-send-fill me-2"></i> Enviar mensaje
+                }
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    }
+
+  </div>
+</div>

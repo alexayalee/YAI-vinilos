@@ -1,0 +1,107 @@
+/* ===== VINILO CARD ===== */
+.vinilo-card {
+  background: #111120;
+  border: 1px solid #1e1e2e;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.vinilo-card:hover {
+  border-color: #7c6ee6;
+  transform: translateY(-4px);
+}
+
+.vinilo-img-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.vinilo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.vinilo-card:hover .vinilo-img {
+  transform: scale(1.06);
+}
+
+.vinilo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,20,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.vinilo-card:hover .vinilo-overlay {
+  opacity: 1;
+}
+
+.btn-ver {
+  background: #7c6ee6;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-ver:hover { background: #6a5ed4; }
+
+.vinilo-info {
+  padding: 0.85rem;
+}
+
+.vinilo-nombre {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin: 0 0 0.65rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vinilo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vinilo-precio {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.btn-carrito {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  color: #aaa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-carrito:hover {
+  background: #7c6ee6;
+  border-color: #7c6ee6;
+  color: #fff;
+}

@@ -1,0 +1,123 @@
+<div class="detail-page">
+
+  @if (cargando) {
+
+    <!-- SKELETON LOADER -->
+    <div class="skeleton-layout">
+      <div class="skeleton-cover"></div>
+      <div class="skeleton-info">
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line medium"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+    </div>
+
+  } @else {
+
+    @if (vinilo) {
+
+      <!-- BREADCRUMB -->
+      <nav class="breadcrumb">
+        <a routerLink="/catalogo" class="breadcrumb-link">Catálogo</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">{{ vinilo.nombre }}</span>
+      </nav>
+
+      <!-- MAIN DETAIL -->
+      <div class="detail-layout">
+
+        <!-- COVER -->
+        <div class="cover-section">
+          <div class="cover-frame">
+            <img [src]="imgBaseUrl + vinilo.imagen" [alt]="vinilo.nombre" class="cover-img" />
+          </div>
+          <div class="cover-badge">
+            <span class="badge-dot"></span>
+            En stock
+          </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="info-section">
+
+          <div class="info-top">
+            <p class="vinyl-id">SKU #{{ vinilo.id }}</p>
+            <h1 class="vinyl-name">{{ vinilo.nombre }}</h1>
+          </div>
+
+          <div class="price-block">
+            <span class="price-value">${{ vinilo.precio | number:'1.2-2' }}</span>
+            <span class="price-currency">MXN</span>
+          </div>
+
+          <div class="info-divider"></div>
+
+          <!-- META GRID -->
+          <div class="meta-grid">
+            <div class="meta-item">
+              <p class="meta-label">Formato</p>
+              <p class="meta-value">Vinilo 12"</p>
+            </div>
+            <div class="meta-item">
+              <p class="meta-label">Velocidad</p>
+              <p class="meta-value">33⅓ RPM</p>
+            </div>
+            <div class="meta-item">
+              <p class="meta-label">Estado</p>
+              <p class="meta-value meta-new">Nuevo</p>
+            </div>
+            <div class="meta-item">
+              <p class="meta-label">Envío</p>
+              <p class="meta-value">3–5 días</p>
+            </div>
+          </div>
+
+          <div class="info-divider"></div>
+
+          <!-- ACTIONS -->
+          <div class="actions-block">
+            <div class="qty-selector">
+              <p class="meta-label">Cantidad</p>
+              <div class="qty-control">
+                <button class="qty-btn" (click)="decrementar()" [disabled]="cantidad <= 1">−</button>
+                <span class="qty-value">{{ cantidad }}</span>
+                <button class="qty-btn" (click)="incrementar()">+</button>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn-primary" (click)="agregarAlCarrito()">
+                ♪ Agregar al carrito
+              </button>
+              <button class="btn-icon" title="Favorito" (click)="toggleFav()">
+                {{ esFavorito ? '♥' : '♡' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- SHIPPING BANNER -->
+          <div class="shipping-banner">
+            <span class="shipping-icon">◎</span>
+            <p class="shipping-text">
+              Envío gratis en compras mayores a <strong>$1,000 MXN</strong>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    } @else {
+
+      <!-- NOT FOUND -->
+      <div class="not-found">
+        <div class="not-found-icon">♪</div>
+        <h2 class="not-found-title">Vinilo no encontrado</h2>
+        <p class="not-found-text">El vinilo que buscas no existe o fue eliminado</p>
+        <a routerLink="/catalogo" class="btn-primary">← Volver al catálogo</a>
+      </div>
+
+    }
+
+  }
+
+</div>

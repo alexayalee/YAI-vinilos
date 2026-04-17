@@ -1,0 +1,108 @@
+<div class="page-container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-icon">🎵</div>
+    <!-- INTERPOLACIÓN #1 -->
+    <h1>Somos <span class="highlight">{{ titulo }}</span></h1>
+    <p>{{ descripcion }}</p>
+    <div class="hero-badges">
+      @for (badge of badges; track badge) {
+        <span class="badge">{{ badge }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- Misión -->
+  <h2 class="section-title">Nuestra misión</h2>
+  <div class="mission-block">
+    <!-- INTERPOLACIÓN #2 -->
+    <p>{{ mision }}</p>
+  </div>
+
+  <!-- Equipo -->
+  <h2 class="section-title">El equipo</h2>
+
+  <!-- DOUBLE BINDING #1 — buscador -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      placeholder="Buscar integrante..."
+    />
+  </div>
+
+  <!-- Panel detalle — EVENT BINDING cierra con botón -->
+  @if (miembroSeleccionado) {
+    <div class="member-detail">
+      <div class="avatar detail-avatar" [ngClass]="miembroSeleccionado.avatarClass">
+        {{ miembroSeleccionado.initials }}
+      </div>
+      <div class="detail-info">
+        <h3>{{ miembroSeleccionado.name }}</h3>
+        <p>{{ miembroSeleccionado.descripcion }}</p>
+        <span class="detail-skill">{{ miembroSeleccionado.skill }}</span>
+      </div>
+      <!-- EVENT BINDING #1 -->
+      <button class="detail-close" (click)="cerrarDetalle()">✕ cerrar</button>
+    </div>
+  }
+
+  <div class="team-grid">
+    @for (member of equipoFiltrado(); track member.initials) {
+      <!-- EVENT BINDING #2 -->
+      <div
+        class="member-card"
+        [class.selected]="miembroSeleccionado?.initials === member.initials"
+        (click)="seleccionarMiembro(member)"
+      >
+        <!-- PROPERTY BINDING #1 -->
+        <div class="avatar" [ngClass]="member.avatarClass">
+          {{ member.initials }}
+        </div>
+        <div class="member-name">{{ member.name }}</div>
+        <div class="member-role">{{ member.role }}</div>
+        <span class="member-skill">{{ member.skill }}</span>
+      </div>
+    } @empty {
+      <div class="no-results">No se encontró ningún integrante con "{{ busqueda }}"</div>
+    }
+  </div>
+
+  <!-- ¿Por qué vinilos? -->
+  <h2 class="section-title">¿Por qué vinilos?</h2>
+  <div class="cards-row">
+    @for (card of whyCards; track card.title) {
+      <div class="info-card">
+        <span class="info-card-icon">{{ card.icon }}</span>
+        <div class="info-card-title">{{ card.title }}</div>
+        <div class="info-card-text">{{ card.text }}</div>
+      </div>
+    }
+  </div>
+
+  <!-- Tecnologías -->
+  <h2 class="section-title">Construido con</h2>
+  <div class="tech-row">
+    @for (tech of techs; track tech.name) {
+      @if (tech.main) {
+        <!-- PROPERTY BINDING #2 -->
+        <span class="tech-tag tech-tag--highlight" [title]="'Tecnología principal: ' + tech.name">
+          {{ tech.name }} 
+        </span>
+      } @else {
+        <span class="tech-tag">{{ tech.name }}</span>
+      }
+    }
+  </div>
+
+  <!-- Contacto -->
+  <div class="contact-section">
+    <div>
+      <strong>¿Tienes dudas o sugerencias?</strong>
+      <p>Somos estudiantes, agradecemos todo el feedback.</p>
+    </div>
+    <button class="contact-btn" routerLink="/contacto">Contáctanos</button>
+  </div>
+
+</div>

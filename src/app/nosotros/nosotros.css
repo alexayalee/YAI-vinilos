@@ -1,0 +1,469 @@
+/* ============================================================
+   Variables y reset
+   ============================================================ */
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: sans-serif;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, #1a1035 0%, #0f0a24 100%);
+  border: 0.5px solid #3a2d6a;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(130, 80, 220, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #e8e0ff;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 15px;
+  color: rgba(220, 210, 255, 0.6);
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+}
+
+.highlight {
+  color: #a87dff;
+}
+
+.hero-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(130, 80, 220, 0.15);
+  border: 0.5px solid rgba(130, 80, 220, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 1.2rem;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(130, 80, 220, 0.15);
+  border: 0.5px solid rgba(130, 80, 220, 0.35);
+  color: #c4a8ff;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ============================================================
+   Títulos de sección
+   ============================================================ */
+.section-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #e8e0ff;
+  margin-bottom: 1.2rem;
+}
+
+/* ============================================================
+   Bloque de misión
+   ============================================================ */
+.mission-block {
+  border-left: 3px solid #7c4ddb;
+  border-radius: 0 8px 8px 0;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+  border-right: 0.5px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+}
+
+.mission-block p {
+  font-size: 15px;
+  color: rgba(220, 210, 255, 0.65);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ============================================================
+   Buscador
+   ============================================================ */
+.search-box {
+  margin-bottom: 1.5rem;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.5px solid rgba(130, 80, 220, 0.3);
+  border-radius: 8px;
+  color: #e8e0ff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box input::placeholder {
+  color: rgba(200, 180, 255, 0.35);
+}
+
+.search-box input:focus {
+  border-color: #7c4ddb;
+  background: rgba(130, 80, 220, 0.08);
+}
+
+/* ============================================================
+   Grid del equipo
+   ============================================================ */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 2.5rem;
+}
+
+.member-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s, background 0.2s;
+}
+
+.member-card:hover {
+  border-color: rgba(130, 80, 220, 0.35);
+  background: rgba(130, 80, 220, 0.07);
+  transform: translateY(-2px);
+}
+
+.member-card.selected {
+  border-color: #7c4ddb;
+  background: rgba(130, 80, 220, 0.12);
+}
+
+/* ============================================================
+   Avatares
+   ============================================================ */
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 auto 0.85rem;
+  border: 0.5px solid transparent;
+}
+
+.av-purple {
+  background: rgba(130, 80, 220, 0.15);
+  color: #a87dff;
+  border-color: rgba(130, 80, 220, 0.3);
+}
+
+.av-pink {
+  background: rgba(200, 80, 150, 0.12);
+  color: #e07ac0;
+  border-color: rgba(200, 80, 150, 0.3);
+}
+
+.av-blue {
+  background: rgba(56, 130, 220, 0.12);
+  color: #6aabf0;
+  border-color: rgba(56, 130, 220, 0.3);
+}
+
+.member-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e8e0ff;
+  margin-bottom: 4px;
+}
+
+.member-role {
+  font-size: 12px;
+  color: rgba(200, 180, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.member-skill {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(200, 180, 255, 0.6);
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* ============================================================
+   Panel detalle del integrante
+   ============================================================ */
+.member-detail {
+  background: rgba(130, 80, 220, 0.08);
+  border: 0.5px solid rgba(130, 80, 220, 0.35);
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.detail-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-info h3 {
+  font-size: 17px;
+  font-weight: 500;
+  color: #e8e0ff;
+  margin-bottom: 4px;
+}
+
+.detail-info p {
+  font-size: 13px;
+  color: rgba(200, 180, 255, 0.6);
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+.detail-skill {
+  font-size: 12px;
+  background: rgba(130, 80, 220, 0.15);
+  color: #a87dff;
+  padding: 3px 12px;
+  border-radius: 12px;
+  display: inline-block;
+  border: 0.5px solid rgba(130, 80, 220, 0.35);
+}
+
+.detail-close {
+  background: transparent;
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  color: rgba(200, 180, 255, 0.5);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  align-self: flex-start;
+}
+
+.detail-close:hover {
+  border-color: rgba(130, 80, 220, 0.35);
+  color: #a87dff;
+}
+
+/* ============================================================
+   Tarjetas ¿Por qué vinilos?
+   ============================================================ */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 2.5rem;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 1.2rem;
+  transition: border-color 0.2s;
+}
+
+.info-card:hover {
+  border-color: rgba(130, 80, 220, 0.35);
+}
+
+.info-card-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.info-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e8e0ff;
+  margin-bottom: 4px;
+}
+
+.info-card-text {
+  font-size: 13px;
+  color: rgba(200, 180, 255, 0.55);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Tecnologías
+   ============================================================ */
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2.5rem;
+}
+
+.tech-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  color: rgba(200, 180, 255, 0.6);
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tech-tag:hover {
+  border-color: rgba(130, 80, 220, 0.35);
+  color: #a87dff;
+}
+
+/* Error 2 corregido — ya no usa &--highlight sino clase separada */
+.tech-tag-highlight {
+  background: rgba(130, 80, 220, 0.15);
+  border-color: rgba(130, 80, 220, 0.35);
+  color: #a87dff;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Sección de contacto
+   ============================================================ */
+.contact-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-section strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e8e0ff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.contact-section p {
+  font-size: 13px;
+  color: rgba(200, 180, 255, 0.5);
+  margin: 0;
+}
+
+.contact-btn {
+  background: #7c4ddb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.contact-btn:hover {
+  background: #9060e8;
+  transform: translateY(-1px);
+}
+
+.contact-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Sin resultados
+   ============================================================ */
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: rgba(200, 180, 255, 0.4);
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 0.5px dashed rgba(130, 80, 220, 0.2);
+  border-radius: 8px;
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 600px) {
+  .hero {
+    padding: 2rem 1.2rem;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .contact-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-btn {
+    width: 100%;
+  }
+
+  .member-detail {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

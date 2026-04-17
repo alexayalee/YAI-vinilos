@@ -1,0 +1,144 @@
+<div class="cart-page container-fluid py-4">
+
+  <!-- HEADER -->
+  <div class="cart-header d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <h1 class="page-title">Tu Carrito</h1>
+      <p class="page-subtitle">
+        @if (carrito.length > 0) {
+          {{ carrito.length }} {{ carrito.length === 1 ? 'artículo' : 'artículos' }} en tu carrito
+        } @else {
+          Tu carrito está vacío
+        }
+      </p>
+    </div>
+    @if (carrito.length > 0) {
+      <button class="btn-ghost" (click)="limpiar()">
+        ✕ Vaciar carrito
+      </button>
+    }
+  </div>
+
+  @if (carrito.length > 0) {
+
+    <div class="row g-4 align-items-start">
+
+      <!-- ITEMS LIST -->
+      <div class="col-12 col-lg-8">
+        <div class="d-flex flex-column gap-3">
+
+          @for (v of carrito; track v.id) {
+            <div class="cart-item d-flex align-items-center gap-3 p-3 rounded-3">
+
+              <!-- Portada -->
+              <div class="item-cover flex-shrink-0">
+                @if (v.imagen) {
+                  <img [src]="imgBaseUrl + v.imagen" [alt]="v.nombre" class="cover-img" />
+                } @else {
+                  <div class="cover-placeholder">♪</div>
+                }
+              </div>
+
+              <!-- Info -->
+              <div class="item-info flex-grow-1 min-w-0">
+                <p class="item-name mb-1">{{ v.nombre }}</p>
+                <p class="item-price-unit mb-0">${{ v.precio | number:'1.2-2' }} c/u</p>
+              </div>
+
+              <!-- Cantidad -->
+              <div class="item-qty d-flex align-items-center flex-shrink-0">
+                <button class="qty-btn" (click)="disminuir(v.id)" [disabled]="v.cantidad <= 1">−</button>
+                <span class="qty-value">{{ v.cantidad }}</span>
+                <button class="qty-btn" (click)="aumentar(v.id)">+</button>
+              </div>
+
+              <!-- Subtotal -->
+              <div class="item-subtotal text-end flex-shrink-0">
+                <p class="subtotal-label mb-1">Subtotal</p>
+                <p class="subtotal-value mb-0">${{ (v.precio * v.cantidad) | number:'1.2-2' }}</p>
+              </div>
+
+              <!-- Eliminar -->
+              <button class="btn-remove" (click)="eliminar($index)" title="Eliminar">✕</button>
+
+            </div>
+          }
+
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="col-12 col-lg-4">
+        <aside class="order-summary p-4 rounded-3 sticky-top" style="top: 24px;">
+
+          <div class="summary-header d-flex align-items-center gap-2 mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+            <span class="summary-icon">◈</span>
+            <h2 class="summary-title mb-0">Resumen</h2>
+          </div>
+
+          <div class="summary-lines d-flex flex-column gap-2 mb-3">
+            @for (v of carrito; track v.id) {
+              <div class="summary-line d-flex justify-content-between align-items-center">
+                <span class="summary-item-name">{{ v.nombre }} ×{{ v.cantidad }}</span>
+                <span class="summary-item-val">${{ (v.precio * v.cantidad) | number:'1.2-2' }}</span>
+              </div>
+            }
+          </div>
+
+          <hr class="border-secondary border-opacity-25">
+
+          <div class="summary-shipping d-flex justify-content-between mb-2">
+            <span>Envío</span>
+            @if (total() >= 1000) {
+              <span class="shipping-free">Gratis</span>
+            } @else {
+              <span>$150.00</span>
+            }
+          </div>
+
+          @if (total() < 1000) {
+            <p class="shipping-hint rounded-2 px-3 py-2 mb-3">
+              Te faltan ${{ (1000 - total()) | number:'1.2-2' }} para envío gratis
+            </p>
+          }
+
+          <div class="summary-total d-flex justify-content-between align-items-center py-3 mb-3">
+            <span class="total-label">Total</span>
+            <span class="total-value">
+              ${{ (total() >= 1000 ? total() : total() + 150) | number:'1.2-2' }}
+            </span>
+          </div>
+
+          <button class="btn-checkout w-100 mb-3">
+            ♪ Ir a pagar
+          </button>
+
+          <div class="trust-badges d-flex justify-content-center gap-4">
+            <div class="badge-item d-flex align-items-center gap-1">
+              <span></span>
+              <span>Pago seguro</span>
+            </div>
+            <div class="badge-item d-flex align-items-center gap-1">
+              <span>↩</span>
+              <span>Devoluciones</span>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+
+  } @else {
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state d-flex flex-column align-items-center justify-content-center text-center py-5">
+      <div class="empty-icon mb-4">♪</div>
+      <h2 class="empty-title mb-2">Nada por aquí</h2>
+      <p class="empty-text mb-4">Explora el catálogo y añade tus vinilos favoritos</p>
+      <a routerLink="/catalogo" class="btn-primary px-4 py-2">Ver catálogo</a>
+    </div>
+
+  }
+
+</div>

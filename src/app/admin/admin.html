@@ -1,0 +1,210 @@
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">◉</span>
+      <div>
+        <p class="brand-name">VinylShop</p>
+        <p class="brand-sub">Panel Admin</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" href="#">
+        <span class="nav-icon">♪</span> Vinilos
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-avatar">A</div>
+      <div>
+        <p class="admin-name">Admin</p>
+        <p class="admin-role">Administrador</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">{{ modoEdicion ? 'Editar Vinilo' : 'Agregar Vinilo' }}</h1>
+        <p class="page-subtitle">
+          {{ modoEdicion ? 'Modifica los datos del vinilo seleccionado' : 'Añade un nuevo registro al catálogo' }}
+        </p>
+      </div>
+      <span class="badge-status">● En línea</span>
+    </header>
+
+    <!-- TOAST -->
+    @if (mensajeExito) {
+      <div class="toast-success">
+        ✓ {{ mensajeExito }}
+      </div>
+    }
+
+    <!-- STATS -->
+    <div class="stats-strip">
+      <div class="stat-card">
+        <p class="stat-label">Total Vinilos</p>
+        <p class="stat-value">{{ vinilos.length }}</p>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card" [class.edit-mode]="modoEdicion">
+      <div class="form-card-header">
+        <span class="form-card-icon">{{ modoEdicion ? '✎' : '♪' }}</span>
+        <h2 class="form-card-title">{{ modoEdicion ? 'Editando: ' + (form.get("nombre")?.value || "") : 'Nuevo Vinilo' }}</h2>
+        @if (modoEdicion) {
+          <button class="btn-cancel-edit" (click)="cancelarEdicion()">✕ Cancelar edición</button>
+        }
+      </div>
+
+      <form [formGroup]="form" class="vinyl-form">
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label">Nombre del álbum</label>
+            <input formControlName="nombre" placeholder="ej. The Dark Side of the Moon"
+              class="field-input"
+              [class.input-error]="form.get('nombre')?.invalid && form.get('nombre')?.touched" />
+            @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
+              <p class="field-error">Mínimo 3 caracteres, máximo 50</p>
+            }
+          </div>
+          <div class="field-group">
+            <label class="field-label">Precio (MXN)</label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" formControlName="precio" placeholder="0.00"
+                class="field-input with-prefix"
+                [class.input-error]="form.get('precio')?.invalid && form.get('precio')?.touched" />
+            </div>
+            @if (form.get('precio')?.invalid && form.get('precio')?.touched) {
+              <p class="field-error">Precio entre $1 y $10,000 MXN</p>
+            }
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">URL de la portada</label>
+          <input formControlName="imagen" placeholder="https://ejemplo.com/portada.jpg"
+            class="field-input"
+            [class.input-error]="form.get('imagen')?.invalid && form.get('imagen')?.touched" />
+          @if (form.get('imagen')?.invalid && form.get('imagen')?.touched) {
+            <p class="field-error">Ingresa una URL válida (https://...)</p>
+          }
+        </div>
+
+        @if (form.get('imagen')?.valid && form.get('imagen')?.value) {
+          <div class="image-preview">
+            <img [src]="form.get('imagen')?.value" alt="Preview" class="preview-img" />
+            <div class="preview-info">
+              <p class="preview-album">{{ form.get('nombre')?.value || 'Nombre del álbum' }}</p>
+              <p class="preview-price">{{ form.get('precio')?.value | currency:'MXN':'symbol':'1.2-2' }}</p>
+            </div>
+          </div>
+        }
+
+        <div class="form-actions">
+          @if (modoEdicion) {
+            <button type="button" class="btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+            <button type="button" class="btn-primary edit" (click)="guardar()" [disabled]="form.invalid">
+              ✎ Guardar cambios
+            </button>
+          } @else {
+            <button type="button" class="btn-secondary" (click)="form.reset()">Limpiar</button>
+            <button type="button" class="btn-primary" (click)="guardar()" [disabled]="form.invalid">
+              ♪ Guardar Vinilo
+            </button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <!-- TABLA DE VINILOS -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <div>
+          <h2 class="table-title">Catálogo</h2>
+          <p class="table-subtitle">{{ vinilos.length }} vinilos registrados</p>
+        </div>
+      </div>
+
+      @if (cargando) {
+        <div class="table-loading">
+          <div class="spinner"></div>
+          <p>Cargando vinilos...</p>
+        </div>
+      } @else {
+        <div class="table-wrap">
+          <table class="vinilos-table">
+            <thead>
+              <tr>
+                <th>Portada</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>ID</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of vinilos; track v.id) {
+                <tr [class.row-editing]="idEditando === v.id">
+                  <td>
+                    <div class="table-cover">
+                      @if (v.imagen) {
+                       <img [src]="'https://tiendavinilosbackend.onrender.com/uploads/' + v.imagen" [alt]="v.nombre" class="table-cover-img" />
+                      } @else {
+                        <div class="table-cover-placeholder">♪</div>
+                      }
+                    </div>
+                  </td>
+                  <td>
+                    <p class="table-nombre">{{ v.nombre }}</p>
+                    @if (idEditando === v.id) {
+                      <span class="editing-badge">Editando</span>
+                    }
+                  </td>
+                  <td>
+                    <span class="table-precio">${{ v.precio | number:'1.2-2' }}</span>
+                  </td>
+                  <td>
+                    <span class="table-id">#{{ v.id }}</span>
+                  </td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-table-edit" (click)="editarVinilo(v)" title="Editar">
+                        ✎
+                      </button>
+                      <button class="btn-table-delete" (click)="pedirConfirmacion(v.id)" title="Eliminar">
+                        ✕
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL CONFIRMAR ELIMINAR -->
+@if (confirmarEliminarId !== null) {
+  <div class="modal-overlay" (click)="cancelarEliminacion()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-icon">✕</div>
+      <h3 class="modal-title">¿Eliminar vinilo?</h3>
+      <p class="modal-text">Esta acción no se puede deshacer. El vinilo será eliminado permanentemente del catálogo.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="cancelarEliminacion()">Cancelar</button>
+        <button class="btn-danger" (click)="confirmarEliminar()">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+}

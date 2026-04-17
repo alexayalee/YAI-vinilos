@@ -1,0 +1,177 @@
+<!--SECCION HEADER-->
+<header class="navbar">
+
+  <!-- LOGO -->
+  <div class="logo">
+
+    <!-- NUEVO VINILO -->
+    <div class="vinyl-mini">
+      <div class="vinyl-disk">
+        <div class="vinyl-outer"></div>
+        <div class="vinyl-label"></div>
+        <div class="vinyl-hole"></div>
+      </div>
+    </div>
+
+    <!-- TEXTO -->
+    <div class="logo-text">
+      <span class="logo-name">YAI</span>
+      <span class="logo-sub">Tienda de Vinilos</span>
+    </div>
+
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+    <a routerLink="/catalogo" routerLinkActive="activa">
+      Catálogo
+    </a>
+    <a routerLink="/nosotros" routerLinkActive="activa">
+      Nosotros
+    </a>
+    <a routerLink="/contacto" routerLinkActive="activa">
+      Contacto
+    </a>
+    <a routerLink="/carrito" routerLinkActive="activa" class="nav-carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="badge"></span>
+    </a>
+  </nav>
+
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- FOOTER  -->
+<footer class="footer">
+
+  <!-- COLUMNA 1: LOGO  -->
+  <div class="footer-col">
+      <div class="logo">
+
+    <!-- NUEVO VINILO -->
+    <div class="vinyl-mini">
+      <div class="vinyl-disk">
+        <div class="vinyl-outer"></div>
+        <div class="vinyl-label"></div>
+        <div class="vinyl-hole"></div>
+      </div>
+    </div>
+
+    <!-- TEXTO -->
+    <div class="logo-text">
+      <span class="logo-name">YAI</span>
+      <span class="logo-sub">Tienda de Vinilos</span>
+    </div>
+
+  </div>
+    <p class="footer-desc">
+      Miles de vinilos de todos los géneros. Clásicos, nuevos lanzamientos y mucho más.
+    </p>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="#" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9 9 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.11 0c-2.5 0-4.52 2-4.52 4.5 0 .35.04.7.11 1.03C7.69 5.35 4.07 3.58 1.64.9a4.5 4.5 0 0 0-.61 2.26c0 1.56.8 2.94 2 3.75A4.49 4.49 0 0 1 .96 6v.06c0 2.18 1.55 4 3.6 4.41a4.52 4.52 0 0 1-2.04.08 4.52 4.52 0 0 0 4.22 3.13A9.06 9.06 0 0 1 0 15.54 12.8 12.8 0 0 0 6.92 17.5c8.3 0 12.84-6.88 12.84-12.84l-.01-.58A9.17 9.17 0 0 0 23 3z"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- COLUMNA 2: NAVEGACIÓN  -->
+  <div class="footer-col">
+    <h4 class="footer-title">Navegación</h4>
+    <ul class="footer-links">
+      <li><a routerLink="/">Inicio</a></li>
+      <li><a routerLink="/catalogo">Catálogo</a></li>
+      <li><a routerLink="/nosotros">Nosotros</a></li>
+    </ul>
+  </div>
+
+  <!-- COLUMNA 3: AYUDA --> 
+  <div class="footer-col">
+    <h4 class="footer-title">Ayuda</h4>
+    <ul class="footer-links">
+      <li><a href="#">Envíos y entregas</a></li>
+      <li><a href="#">Devoluciones</a></li>
+      <li><a href="#">Preguntas frecuentes</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+
+  <!-- COLUMNA 4: BADGES  -->
+  <div class="footer-col">
+    <h4 class="footer-title">Por qué elegirnos</h4>
+    <div class="footer-badges">
+
+      <div class="badge-item">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="badge-title">Compra segura</p>
+          <p class="badge-sub">Tus datos protegidos</p>
+        </div>
+      </div>
+
+      <div class="badge-item">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <p class="badge-title">Envíos rápidos</p>
+          <p class="badge-sub">A todo México</p>
+        </div>
+      </div>
+
+      <div class="badge-item">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <div>
+          <p class="badge-title">Vinilos originales</p>
+          <p class="badge-sub">100% garantizados</p>
+        </div>
+      </div>
+
+      <div class="badge-item">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div>
+          <p class="badge-title">Atención al cliente</p>
+          <p class="badge-sub">Siempre disponibles</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</footer>
+
+<!-- FOOTER BOTTOM -->
+<div class="footer-bottom">
+  <p>© 2025 VinylShop. Todos los derechos reservados.</p>
+  <div class="footer-bottom-links">
+    <a href="#">Términos y condiciones</a>
+    <a href="#">Privacidad</a>
+    <a href="#">Cookies</a>
+  </div>
+</div>
+
+
+

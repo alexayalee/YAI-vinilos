@@ -1,0 +1,131 @@
+catalogo.html
+<!-- HEADER -->
+<div class="catalogo-header">
+  <div>
+    <h1 class="catalogo-title">Catálogo de Vinilos</h1>
+
+    <p class="catalogo-sub">
+      {{ vinilosFiltrados.length }} resultados
+    </p>
+
+    @if (terminoActual || generoActual !== 'todos') {
+      <p class="catalogo-filtro-activo">
+        Mostrando:
+        @if (generoActual !== 'todos') {
+          <span class="chip">{{ generoActual }}</span>
+        }
+        @if (terminoActual) {
+          <span class="chip">"{{ terminoActual }}"</span>
+        }
+      </p>
+    }
+  </div>
+</div>
+
+<!-- BUSCADOR + FILTROS -->
+<div class="filtros-wrapper">
+
+  <div class="filtros-bar">
+
+    <!-- 🔍 BUSCADOR -->
+    <div class="buscador">
+      <input
+        type="text"
+        placeholder="Buscar vinilo o artista..."
+        [(ngModel)]="terminoActual"
+        (input)="aplicarFiltros()"
+      />
+    </div>
+
+    <!-- TEXTO -->
+    <span class="filtros-label">Géneros:</span>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+
+      <a 
+        [routerLink]="['/catalogo']" 
+        [queryParams]="{ genero: 'todos' }"
+        [class.activa]="generoActual === 'todos'">
+        Todos
+      </a>
+
+      <a 
+        [routerLink]="['/catalogo']" 
+        [queryParams]="{ genero: 'rock' }"
+        [class.activa]="generoActual === 'rock'">
+        Rock
+      </a>
+
+      <a 
+        [routerLink]="['/catalogo']" 
+        [queryParams]="{ genero: 'pop' }"
+        [class.activa]="generoActual === 'pop'">
+        Pop
+      </a>
+
+      <a 
+        [routerLink]="['/catalogo']" 
+        [queryParams]="{ genero: 'jazz' }"
+        [class.activa]="generoActual === 'jazz'">
+        Jazz
+      </a>
+
+      <a 
+        [routerLink]="['/catalogo']" 
+        [queryParams]="{ genero: 'electronica' }"
+        [class.activa]="generoActual === 'electronica'">
+        Electrónica
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- GRID / ESTADOS -->
+@if (cargando) {
+  <div class="skeleton-grid">
+    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+      <app-skeleton-card></app-skeleton-card>
+    }
+  </div>
+} @else if (vinilosFiltrados.length > 0) {
+
+  <!-- RESULTADOS -->
+  <div class="vinilo-grid">
+    @for (v of vinilosFiltrados; track v.id) {
+      <app-card-vinilo
+        [vinilo]="v"
+        (agregar)="agregarCarrito($event)">
+      </app-card-vinilo>
+    }
+  </div>
+
+} @else {
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state">
+
+    <span class="empty-icon">💿</span>
+
+    <p class="empty-title">
+      No se encontraron vinilos
+    </p>
+
+    <p class="empty-sub">
+      @if (terminoActual) {
+        No hay resultados para "{{ terminoActual }}"
+      } @else {
+        Intenta con otro género
+      }
+    </p>
+
+    <button class="empty-btn" (click)="limpiarFiltros()">
+      Ver todos
+    </button>
+
+  </div>
+
+}x

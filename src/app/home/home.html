@@ -1,0 +1,185 @@
+<div class="page-container">
+  <!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Nueva colección disponible</span>
+    <h1 class="hero-title">
+      Descubre tu<br>
+      <span class="hero-accent">próximo vinilo</span>
+    </h1>
+    <p class="hero-desc">
+      Miles de vinilos de todos los géneros.<br>
+      Clásicos, nuevos lanzamientos y mucho más.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/catalogo" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        Explorar catálogo
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Vinilos</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Géneros</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">10k+</span><span class="stat-label">Clientes</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="vinyl-glow"></div>
+    <div class="vinyl-disk">
+      <div class="vinyl-outer"></div>
+      <div class="vinyl-label">
+        <span class="vinyl-label-text"></span>
+      </div>
+      <div class="vinyl-hole"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GÉNEROS -->
+<section class="generos-section">
+
+  <div class="section-header">
+    <h2 class="section-title">Explora por género</h2>
+    <p class="section-sub">Encuentra exactamente lo que buscas</p>
+  </div>
+
+  <div class="generos-grid">
+
+    <a [routerLink]="['/catalogo']" [queryParams]="{ genero: 'rock' }" class="genero-card">
+      <span class="genero-icon">🎸</span>
+      <span class="genero-nombre">Rock</span>
+      <span class="genero-cantidad">+1,000 vinilos</span>
+    </a>
+
+    <a [routerLink]="['/catalogo']" [queryParams]="{ genero: 'pop' }" class="genero-card">
+      <span class="genero-icon">🎤</span>
+      <span class="genero-nombre">Pop</span>
+      <span class="genero-cantidad">+52,000 vinilos</span>
+    </a>
+
+    <a [routerLink]="['/catalogo']" [queryParams]="{ genero: 'jazz' }" class="genero-card">
+      <span class="genero-icon">🎷</span>
+      <span class="genero-nombre">Jazz</span>
+      <span class="genero-cantidad">+2,505 vinilos</span>
+    </a>
+
+    <a [routerLink]="['/catalogo']" [queryParams]="{ genero: 'electronica' }" class="genero-card">
+      <span class="genero-icon">🎧</span>
+      <span class="genero-nombre">Electrónica</span>
+      <span class="genero-cantidad">+6,500 vinilos</span>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- VINILOS DESTACADOS -->
+<section class="featured">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Vinilos destacados</h2>
+      <p class="section-sub">Los más populares de nuestra colección</p>
+    </div>
+    <a routerLink="/catalogo" class="ver-todos">Ver todos →</a>
+  </div>
+
+  @if (cargando) {
+    <div class="skeleton-grid">
+      @for (i of [1,2,3,4]; track i) {
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      }
+    </div>
+  } @else {
+  <div class="vinilo-grid">
+    @for (vinilo of vinilosDestacados; track vinilo.id) {
+      <app-card-vinilo 
+        [vinilo]="vinilo"
+        (agregar)="agregarCarrito($event)">
+      </app-card-vinilo>
+    }
+  </div>
+  }
+</section>
+
+<!-- BANNER CTA -->
+<section class="cta-banner">
+  <div class="cta-vinyl-bg">
+    @for (i of [1,2,3,4,5]; track i) {
+      <div class="cta-vinyl-deco" [class]="'deco-' + i"></div>
+    }
+  </div>
+  <div class="cta-content">
+    <h2 class="cta-title">¿No encuentras lo que buscas?</h2>
+    <p class="cta-desc">Tenemos más de 500 títulos en nuestro catálogo completo. Desde clásicos atemporales hasta los lanzamientos más recientes.</p>
+    <a routerLink="/catalogo" class="btn-cta">
+      Ver catálogo completo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+
+<!-- BENEFICIOS -->
+<section class="beneficios-section">
+  <div class="beneficio-item">
+    <div class="ben-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <div>
+      <p class="ben-title">Compra segura</p>
+      <p class="ben-sub">Tus datos protegidos</p>
+    </div>
+  </div>
+  <div class="beneficio-item">
+    <div class="ben-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24">
+        <rect x="1" y="3" width="15" height="13" rx="1"/>
+        <path d="M16 8h4l3 4v4h-7V8z"/>
+        <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+      </svg>
+    </div>
+    <div>
+      <p class="ben-title">Envíos rápidos</p>
+      <p class="ben-sub">A todo México</p>
+    </div>
+  </div>
+  <div class="beneficio-item">
+    <div class="ben-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+        <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+      </svg>
+    </div>
+    <div>
+      <p class="ben-title">Vinilos originales</p>
+      <p class="ben-sub">100% garantizados</p>
+    </div>
+  </div>
+  <div class="beneficio-item">
+    <div class="ben-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+      </svg>
+    </div>
+    <div>
+      <p class="ben-title">Atención al cliente</p>
+      <p class="ben-sub">Siempre disponibles</p>
+    </div>
+  </div>
+</section>
+
+</div>

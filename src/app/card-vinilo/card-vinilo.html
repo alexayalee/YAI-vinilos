@@ -1,0 +1,26 @@
+<div class="vinilo-card">
+  <div class="vinilo-img-wrap position-relative overflow-hidden">
+    <img 
+  [src]="imgBaseUrl + vinilo.imagen" 
+  [alt]="vinilo.nombre" 
+  class="vinilo-img w-100"/>
+    <div class="vinilo-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+      <a [routerLink]="['/vinilo', vinilo.id]" class="btn-ver">Ver detalle</a>
+    </div>
+  </div>
+
+  <div class="vinilo-info p-3">
+    <p class="vinilo-nombre mb-3">{{ vinilo.nombre }}</p>
+
+    <div class="vinilo-footer d-flex align-items-center justify-content-between">
+      <p class="vinilo-precio mb-0">${{ vinilo.precio }}.00</p>
+
+      <button class="btn-carrito d-flex align-items-center justify-content-center" (click)="onAgregar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
